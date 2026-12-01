@@ -110,6 +110,11 @@ deny rule blocks (force-push, git add -f, committing config.js).
 - Bring decisions, not homework: at most four questions at a time, each
   with a recommendation. Anything the owner runs comes as short,
   numbered steps.
+- Keep replies short and lead with what the owner must do; decide what
+  can be verified rather than asking. Every action for the owner (an
+  email, a Teams chat, a meeting, a deadline, something to produce) goes
+  into the PM action register in LPio, a `work_documents` row tagged
+  `action-register`, not only into chat.
 - Verify before stating. Nothing is a fact unless it was read in the
   code, the data or a source; say plainly what was not verified.
 - Plain, concise British English, in sentence case.

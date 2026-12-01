@@ -12,9 +12,9 @@ pre-screening and PFAC stay in it uncommitted. Practices: CLAUDE.md
 (Working with the owner), docs/DEVOPS.md (Every sprint), note 4a427177.
 The 25 Nov re-map is live (69b34957; MVP in 54e280d5). Pre-screening is two
 items in 26-25 (eedf45b0); at the read-back match #326006 by id.
-Owner's carry forward list: document df08cf79. Its items are PM projects,
-not work items (d0913921). Bespoke contract terms became Later item
-1d895119 under Contract Management Features (c21b46df).
+Owner's carry forward list: document df08cf79; its items are PM projects,
+not work items (d0913921). The owner's actions: register b15ae125 (each
+revision supersedes the last). Contract terms: Later item 1d895119.
 
 ## Next steps
 1. Sprint review Thu 3 Dec (no 27 Nov review is recorded): setup check
