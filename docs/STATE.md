@@ -1,39 +1,38 @@
 # Current state
 
-Updated: 2026-11-25 (sprint plan re-mapped; MVP live; pre-screening split)
+Updated: 2026-12-01 (sprint 26-25 week two: moves and KPI import planned)
 
 ## In progress
-Developer-readiness run (developer started 16 Nov 2026). Azure DevOps
-holds 4 Epics, 5 Features and 16 stories (#325985 to #326009); sprints
-26-24 to 27-01 exist; sprint 2 onwards is DRAFTED. Decisions are
-`work_notes` tagged `developer-readiness`, each with its undo. 26-25
-committed 24 Nov at 11 stories, 19 points (36d2de2d), all assigned;
-pre-screening and PFAC stay in it uncommitted. Practices: CLAUDE.md
-(Working with the owner), docs/DEVOPS.md (Every sprint), note 4a427177.
-The 25 Nov re-map is live (69b34957; MVP narrowed in 54e280d5): Payment
-Service and Unity from 26-26, Risk ahead of PFAC, EIT's build closed,
-8 items tagged mvp, MVP line on main. Pre-screening is two items in 26-25
-(eedf45b0); at the read-back match #326006 by id: its link names the check.
+Developer started 16 Nov, fully unblocked 1 Dec (368be786); sprint 26-25
+commits 11 stories (19 points), none moved in week one. Owner, 1 Dec: a
+middle order (EIT below the DaoPay pair and the modal fix, all 11 kept);
+pre-screening (#326005-6) and PFAC (#326007-8) to 26-26; hidden
+characters (#325999) and Inbound API MVP1 to 27-01 at the earliest; the
+plan from 26-26 slides on about a sprint, from board images first; KPI
+rows the owner ticks are deleted after a backup. Scripts: scratch/ado/
+1-move.js (tested on a mock), 2-sprints.js, 3-check.js. Owner away 8-9
+Dec, may miss planning on 7 Dec (45037133).
 
 ## Next steps
-1. Mid-sprint review Fri 27 Nov: setup check first; commit pre-screening
-   or PFAC if vault access has landed; settle sprint 2 at 29 of 24 (the
-   non-MVP 5 points - hidden characters, Simple Fees, term length - move
-   first), size and push it before 4 Dec (docs/DEVOPS.md, Every sprint,
-   step 7; #325999 last). Before 7 Dec add sprints 27-02 and 27-03.
-2. 27-01 holds 25 of 17 points; 27-02 has 20 build items, 19 unsized.
-3. Owner answers the three highlighted decisions on the PDF cover. Sprint
-   2 needs one screening report mockup (MATCH).
-4. Effort: owner reviews sizes with the developer; recalibrate at
-   /sprint-close (618cc096). Embeddings: `roadmap_embed_refresh(1, 3)`.
+1. Owner runs 1-move.js, 2-sprints.js, 3-check.js and returns the check
+   file; LPio mirrors the moves (be365ced rule 6) and adds 27-02 and
+   27-03 to ado_profile.team_sprints.
+2. Note to Dimitar (drafted 1 Dec), sent once the moves are in.
+3. Re-map 26-26 onwards: board images first, then the decision with its
+   undo, a snapshot and the order sync.
+4. KPI batch script (scratch/kpi/, brief 49ecdef5): discovery and backup,
+   tick to delete, Turing rows re-dated to the new plan; mock-tested.
+5. Leadership update to the CTO and Head of Product (drafted 1 Dec).
+6. Close 26-25 Fri 4 Dec: read-back, /sprint-close, recalibrate
+   (618cc096). Integration method decided before 21 Dec; Ripper: January.
 
 ## Blocked on the owner
-- Developer access: Key Vault read and network access requested 24 Nov
-  (decision 33080952); the API cannot start without it.
-- PXP price sheet percentage lines story? DaoPay approval clause; per-MCC
-  addenda list; re-parent the new Epics later if wanted; enable Supabase
-  leaked-password protection; tag v0.1.0 at ab0e78b and push the tag.
+- DaoPay: production needs the new secret and a restart via Tsvetan
+  (82d79a95); confirm it is done.
+- PDF cover's three decisions; MATCH screening report mockup; price sheet
+  percentage lines story; DaoPay approval clause; per-MCC addenda;
+  Supabase leaked-password protection; tag v0.1.0.
 
 ## Open decisions
 - Keep the `LPio` tag and link-back on pushed items (the re-run key)?
-- Company roadmap (KPI portal): on hold; brief 49ecdef5, scratch/kpi/.
+- #326006's link back names the check item; match it by id at the close.
