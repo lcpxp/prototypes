@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-02 (go-live review done; scripts ready; slide at the close)
+Updated: 2026-12-02 (KPI rows live; leadership update ready; slide at close)
 
 ## In progress
 Developer started 16 Nov, fully unblocked 1 Dec (368be786); sprint 26-25
@@ -13,17 +13,17 @@ rows the owner ticks are deleted after a backup. Owner away 8-9 Dec,
 may miss planning on 7 Dec (45037133). Scripts in scratch/ado/.
 Go-live review of 2 Dec (scratch/review.html): plan approved, slide applied
 at the close; nine KPI rows, UK / EU, team Turing, no Salv request yet;
-inbound auth by per-partner API key, item closed. KPI import v1.3 (sign-in
-fixed 2 Dec, nothing changed): scratch/kpi-run-sheet.html, 24 tests.
+inbound auth by per-partner API key, item closed. KPI rows live 2 Dec
+(392a8ee1): nine, read back as sent; cost reads rate not set (Turing).
 
 ## Next steps
 1. Done 2 Dec: Azure DevOps moves applied and checked, mirrored in LPio,
    27-02/27-03 listed. Send Dimitar's note (drafted 1 Dec).
 2. Until the close, 26-26 (38 of 24) and 27-01 (27 of 17) read over.
-3. Owner runs the KPI run sheet (2 Dec) and returns the backups and the
-   receipt; then the three repeatability additions (doc home, LPio fields,
-   tools/kpi/), and the rows refreshed at each close.
-4. Leadership update (drafted 1 Dec), sent once the KPI rows are live.
+3. KPI import v1.4 lives only in scratch/kpi-run-sheet.html and session
+   scratch: the three repeatability additions (doc home, LPio fields,
+   tools/kpi/) before the rows' refresh at the 8 Dec close.
+4. Leadership update: rows live, ready for the owner to send.
 5. Owner away Thu 3 to Mon 7 Dec: Dimitar moves unfinished work to 26-26.
    Close on Tue 8 Dec: read-back, recalibrate, the slide (pricing after PS).
 
