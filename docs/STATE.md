@@ -13,8 +13,8 @@ rows the owner ticks are deleted after a backup. Owner away 8-9 Dec,
 may miss planning on 7 Dec (45037133). Scripts in scratch/ado/.
 Go-live review of 2 Dec (scratch/review.html): plan approved, slide applied
 at the close; nine KPI rows, UK / EU, team Turing, no Salv request yet;
-inbound auth by per-partner API key, item closed. KPI import ready to run
-now: scratch/kpi-run-sheet.html (creates first, then deletes; 9 tests).
+inbound auth by per-partner API key, item closed. KPI import v1.3 (sign-in
+fixed 2 Dec, nothing changed): scratch/kpi-run-sheet.html, 24 tests.
 
 ## Next steps
 1. Done 2 Dec: Azure DevOps moves applied and checked, mirrored in LPio,
