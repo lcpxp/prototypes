@@ -12,7 +12,7 @@ plan from 26-26 slides on about a sprint, from board images first; KPI
 rows the owner ticks are deleted after a backup. Owner away 8-9 Dec,
 may miss planning on 7 Dec (45037133). Scripts in scratch/ado/.
 Go-live review of 2 Dec (scratch/review.html): plan approved, slide applied
-at the close; eight KPI rows, UK / EU, team Turing, no Salv request yet;
+at the close; nine KPI rows, UK / EU, team Turing, no Salv request yet;
 inbound auth by per-partner API key, item closed. KPI import ready to run
 now: scratch/kpi-run-sheet.html (creates first, then deletes; 9 tests).
 
