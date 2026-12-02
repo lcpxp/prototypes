@@ -24,8 +24,8 @@ now: scratch/kpi-run-sheet.html (creates first, then deletes; 9 tests).
    receipt; then the three repeatability additions (doc home, LPio fields,
    tools/kpi/), and the rows refreshed at each close.
 4. Leadership update (drafted 1 Dec), sent once the KPI rows are live.
-5. Close 26-25 Fri 4 Dec: read-back, /sprint-close, recalibrate
-   (618cc096), then write the approved slide; Ripper told January.
+5. Owner away Thu 3 to Mon 7 Dec: Dimitar moves unfinished work to 26-26.
+   Close on Tue 8 Dec: read-back, /sprint-close, recalibrate, the slide.
 
 ## Blocked on the owner
 - DaoPay: production needs the new secret and a restart via Tsvetan
