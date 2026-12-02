@@ -17,13 +17,13 @@ inbound auth by per-partner API key, item closed. KPI script
 scratch/kpi/import.js mock-tested (six cases).
 
 ## Next steps
-1. Owner runs 1-move.js, 2-sprints.js, 3-check.js and returns the check
-   file; LPio mirrors the moves (be365ced rule 6) and adds 27-02 and
-   27-03 to ado_profile.team_sprints.
+1. Owner runs 3-check.js, 1-move.js, 2-sprints.js, 3-check.js and returns
+   the files; LPio mirrors the moves (be365ced rule 6), lists 27-02/27-03.
 2. Note to Dimitar (drafted 1 Dec), sent once the moves are in.
 3. After the close: refresh import.js rows from LPio, owner runs it (run 1
-   read-only, run 2 deletes the ticked rows and creates eight).
-4. Leadership update to the CTO and Head of Product (drafted 1 Dec).
+   read-only, run 2 deletes the ticked rows and creates eight); then the
+   three repeatability additions (doc home, LPio fields, tools/kpi/).
+4. Leadership update (drafted 1 Dec), sent once the KPI rows are live.
 5. Close 26-25 Fri 4 Dec: read-back, /sprint-close, recalibrate
    (618cc096), then write the approved slide; Ripper told January.
 
