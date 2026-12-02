@@ -13,16 +13,16 @@ rows the owner ticks are deleted after a backup. Owner away 8-9 Dec,
 may miss planning on 7 Dec (45037133). Scripts in scratch/ado/.
 Go-live review of 2 Dec (scratch/review.html): plan approved, slide applied
 at the close; eight KPI rows, UK / EU, team Turing, no Salv request yet;
-inbound auth by per-partner API key, item closed. KPI script
-scratch/kpi/import.js mock-tested (six cases).
+inbound auth by per-partner API key, item closed. KPI import ready to run
+now: scratch/kpi-run-sheet.html (creates first, then deletes; 9 tests).
 
 ## Next steps
 1. Done 2 Dec: Azure DevOps moves applied and checked, mirrored in LPio,
    27-02/27-03 listed. Send Dimitar's note (drafted 1 Dec).
 2. Until the close, 26-26 (38 of 24) and 27-01 (27 of 17) read over.
-3. After the close: refresh import.js rows from LPio, owner runs it (run 1
-   read-only, run 2 deletes the ticked rows and creates eight); then the
-   three repeatability additions (doc home, LPio fields, tools/kpi/).
+3. Owner runs the KPI run sheet (2 Dec) and returns the backups and the
+   receipt; then the three repeatability additions (doc home, LPio fields,
+   tools/kpi/), and the rows refreshed at each close.
 4. Leadership update (drafted 1 Dec), sent once the KPI rows are live.
 5. Close 26-25 Fri 4 Dec: read-back, /sprint-close, recalibrate
    (618cc096), then write the approved slide; Ripper told January.
