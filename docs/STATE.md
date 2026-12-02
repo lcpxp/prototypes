@@ -17,9 +17,9 @@ inbound auth by per-partner API key, item closed. KPI script
 scratch/kpi/import.js mock-tested (six cases).
 
 ## Next steps
-1. Owner runs 3-check.js, 1-move.js, 2-sprints.js, 3-check.js and returns
-   the files; LPio mirrors the moves (be365ced rule 6), lists 27-02/27-03.
-2. Note to Dimitar (drafted 1 Dec), sent once the moves are in.
+1. Done 2 Dec: Azure DevOps moves applied and checked, mirrored in LPio,
+   27-02/27-03 listed. Send Dimitar's note (drafted 1 Dec).
+2. Until the close, 26-26 (38 of 24) and 27-01 (27 of 17) read over.
 3. After the close: refresh import.js rows from LPio, owner runs it (run 1
    read-only, run 2 deletes the ticked rows and creates eight); then the
    three repeatability additions (doc home, LPio fields, tools/kpi/).
