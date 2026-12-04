@@ -15,9 +15,11 @@ the brief, hygiene and rhythm. Then:
    and overdue actions batched by kind with their drafts, the waiting list
    with chase dates, and the projects with no next action.
 2. With pasted text, run the intake in `docs/PM-DESK.md` step by step. The
-   graduation test hands off to `docs/ROADMAP-INTAKE.md`; do not work from a
-   remembered threshold - read it there. Verbatim material follows
-   `docs/WORKFLOW.md` and is tagged `pm` and `private`.
+   roadmap boundary there applies: read the roadmap, never change it unless
+   the owner asks in so many words, and then through
+   `docs/ROADMAP-INTAKE.md`, never from a remembered threshold. Verbatim
+   material follows `docs/WORKFLOW.md` and is tagged `pm` and `private`.
+   A line starting `Q:`, `Log:` or `Say:` follows "Live questions" there.
 3. Report one line per change, each with its undo, then the new counts.
 
 Detail stays in Supabase and in chat. Never write a name, message, draft or

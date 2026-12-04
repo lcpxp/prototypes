@@ -372,6 +372,7 @@ Applied migrations. Immutable once run - never edited, never reflowed.
 | 20261119100400_receipt_records_corrections.sql | 67 | Several user stories in one backlog item (owner, 19 Nov 2026), part 5 of 6. |
 | 20261119100500_checks_count_criteria_per_story.sql | 327 | Several user stories in one backlog item (owner, 19 Nov 2026), part 6 of 6. |
 | 20261125120000_sprint_plan_items_mvp.sql | 49 | ---------------------------------------------------------------- 20261125120000_sprint_plan_items_mvp.sql v_sprint_plan_items gains is_mvp: an item tagged 'mvp' is part of its workstream's MVP. |
+| 20261201120000_pm_desk.sql | 363 | ---------------------------------------------------------------- 20261201120000_pm_desk.sql The owner's PM desk (docs/PM-DESK.md): * portal_owner and is_owner(): the owner as data, narrower than is_admin(). |
 
 ### supabase/schema/
 
@@ -587,7 +588,7 @@ Architecture, security, design, and the operating protocols.
 | KNOWLEDGE-MODEL.md | 230 | The knowledge model Why the roadmap and platform knowledge are shaped the way they are. |
 | NAVIGATION.md | 66 | Navigation *I want to change X - what do I read?** docs/CODEMAP.md answers *where is it*. |
 | PLATFORM.md | 281 | Platform product-knowledge protocol How the durable, structured answer to "what is LP, what does it do, what is in place today" gets built and kept current. |
-| PM-DESK.md | 102 | PM desk The owner's private store of product-manager projects and the actions behind them: emails to send, Teams chats to start, meetings, calls, things to produce, decisions, checks, uploads and deadlines. |
+| PM-DESK.md | 143 | PM desk The owner's private store of product-manager projects and the actions behind them: emails to send, Teams chats to start, meetings, calls, things to produce, decisions, checks, uploads and deadlines. |
 | PORTAL-REVIEW.md | 208 | Portal review playbook How a portal review wave is opened, walked, answered, verified, triaged and closed. |
 | PROTOTYPE-IDEAS.md | 150 | Prototype ideas and plans How an idea for a prototype is captured, prioritised, planned and promoted. |
 | ROADMAP-INTAKE.md | 458 | Roadmap intake The contextualisation protocol: how a new request is placed against what already exists before anything is written. |
@@ -599,7 +600,7 @@ Architecture, security, design, and the operating protocols.
 | SETUP.md | 54 | Setup and day-to-day use The app ships with the public Supabase config built into assets/js/core/supabase.js, so it runs and deploys with no configuration step. |
 | SPRINT-DELIVERY.md | 577 | Sprint delivery |
 | SPRINTS.md | 127 | Sprints and dates How the roadmap connects sprints, calendar dates, quarters and the high-level Now / Next / Later bands. |
-| STATE.md | 40 | Current state Updated: 2026-12-04 (PM desk built; migration not yet live) # In progress Developer-readiness run (developer started 16 Nov 2026; unblocked 1 Dec, note 368be786). |
+| STATE.md | 40 | Current state Updated: 2026-12-04 (PM desk live; owner away 3-7 Dec; workshop 8-9 Dec) # In progress Developer-readiness run (developer started 16 Nov 2026; unblocked 1 Dec, note 368be786). |
 | VALUE-CAPTURE.md | 216 | Business benefit: the capture manual How to fill the fields that say WHY a roadmap row exists, and how to keep them honest. |
 | WORKFLOW.md | 135 | Work intake and backlog workflow How working sessions between the repo owner and Claude turn supplied material and discussion into durable, queryable records. |
 
@@ -611,7 +612,7 @@ Slash commands and the permission settings a session runs under.
 |---|---:|---|
 | commands/ado-push.md | 22 | Print the Azure DevOps push - the engine and the payload with its hash - for the owner to run in the browser console |
 | commands/app-review.md | 45 | Work an application review wave - extract screenshots into rows, classify, reconcile against the mail trail |
-| commands/pm.md | 25 | The owner's PM desk - brief with no arguments, or take in pasted replies and updates |
+| commands/pm.md | 27 | The owner's PM desk - brief with no arguments, or take in pasted replies and updates |
 | commands/portal-review.md | 49 | Work a portal review wave - walk the area map, record findings as they are made, fold in answers, triage into roadmap work |
 | commands/prototype-idea.md | 43 | Capture a prototype idea in one line, or run the review pass that prioritises and plans them |
 | commands/roadmap-add.md | 56 | Quick-capture or update roadmap work from a one-line request, applied straight to Supabase |
@@ -639,7 +640,7 @@ Repository root.
 | .githooks/pre-commit | 38 | Pre-commit gate. Fast, zero dependencies. |
 | .gitignore | 24 | Local configuration containing Supabase keys. Never commit. |
 | .gitmessage | 12 | <type>: <imperative summary, max 60 chars> |
-| CLAUDE.md | 305 |  |
+| CLAUDE.md | 308 |  |
 | README.md | 29 | LPIO A login-gated project hub: dashboard, API reference material and prototypes, organised as modules around a central dashboard. |
 | dashboard.html | 122 | Dashboard - LPIO |
 | index.html | 50 | Sign in - LPIO |

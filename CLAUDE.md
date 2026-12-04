@@ -220,6 +220,9 @@ half-finished change.
 - PM desk (the owner's projects and actions, pasted replies, "what is
   on today"): docs/PM-DESK.md; /pm wraps it. Every detail is private
   and stays in the database and in chat. Database writes only.
+- Answer quality (can LPio answer what the owner will be asked, and
+  where is it weak): docs/QA-ANSWERS.md; /qa wraps it. Database writes
+  only.
 - New prototype: create the page under modules/prototypes/, follow
   the script include order above, then insert a registry row into the
   prototypes table. Do not hand-edit navigation.
