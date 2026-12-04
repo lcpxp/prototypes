@@ -28,6 +28,7 @@ Everything one file can call in another. A surface in
 | `App.dashboardAreas` | assets/js/pages/dashboard/dashboard.js:130 |
 | `App.dashboardCards` | assets/js/pages/dashboard/cards.js:25 (+9 more) |
 | `App.dashboardLede` | assets/js/pages/dashboard/dashboard.js:138 |
+| `App.dashboardPmDesk` | assets/js/pages/dashboard/pm-desk.js:51 |
 | `App.dashboardStrip` | assets/js/pages/dashboard/strip.js:53 (+4 more) |
 | `App.db` | assets/js/core/supabase.js:31 (+2 more) |
 | `App.deepLinkScroll` | assets/js/core/ui.js:182 |
@@ -102,7 +103,7 @@ Shared runtime. Loaded on every protected page in the order set by assets/js/cor
 | drawer.js | 112 | drawer.js - A shared slide-over dialog surface. |
 | guard.js | 168 | guard.js - Blocks unauthenticated access to protected pages and enforces per-module access. |
 | includes.json | 113 | The core script include order, in one place. Every protected page loads these in this sequence; tests/checks/structure.test.js enforces it, and CLAUDE.md and docs/ARCHITECTURE.md cite this file rather than restating it. It was stated in three places before, and all three were stale: none of them mentioned links.js, detail.js, blocks.js, drawer.js, sprints.js or send-tool.js, and the gate checked five of the fourteen. |
-| links.js | 163 | links.js - The typed knowledge graph, resolved for rendering. |
+| links.js | 168 | links.js - The typed knowledge graph, resolved for rendering. |
 | registry.js | 372 | registry.js - Single source of truth for the hub's modules, the Supabase tables they read, and role names. |
 | search.js | 356 | search.js - Global header search (App.search). |
 | sprints.js | 115 | sprints.js - The sprint + date engine (App.sprints). |
@@ -126,7 +127,8 @@ Page modules, one directory per module, mirroring modules/. A file here attaches
 | backlog/backlog.js | 393 | backlog/backlog.js - The master work list for modules/backlog/. |
 | backlog/export.js | 87 | backlog/export.js - The backlog's CSV export: the column order, the flat record builder and the wiring. |
 | dashboard/cards.js | 242 | dashboard/cards.js - The dashboard's four card sections: API reference, reviews, knowledge and tools (docs/plan/50-DASHBOARD.md). |
-| dashboard/dashboard.js | 313 | dashboard/dashboard.js - Fetches and orchestrates the landing page (docs/plan/50-DASHBOARD.md). |
+| dashboard/dashboard.js | 315 | dashboard/dashboard.js - Fetches and orchestrates the landing page (docs/plan/50-DASHBOARD.md). |
+| dashboard/pm-desk.js | 91 | dashboard/pm-desk.js - The owner's PM desk, as counts only. |
 | dashboard/strip.js | 131 | dashboard/strip.js - The now/next strip, the dashboard's headline (docs/plan/50-DASHBOARD.md). |
 | eu-acquirer/app.js | 281 | eu-acquirer/app.js - The application summary page in the EU Acquirer replica: composition, state and behaviour. |
 | eu-acquirer/data.js | 251 | eu-acquirer/data.js - Fixture data and the role switch for the EU Acquirer EU onboarding replica (modules/prototypes/eu-acquirer/). |
@@ -199,7 +201,7 @@ Stylesheets, loaded as a fixed stack: tokens, base, layout, components, pages, t
 | base.css | 111 | base.css - Reset, typography and global element styles. |
 | components.css | 587 | components.css - Reusable interface components: cards, forms, buttons, notices, tables, badges and toggles. |
 | console-tool.css | 71 | console-tool.css - The modal shared by the nav's console-snippet tools (send-tool.js and eu-acquirer-admin-tool.js): a wide dialog with a header bar, a scrolling code block per snippet and a collapsed details section. |
-| dashboard.css | 218 | dashboard.css - The rebuilt landing page (docs/plan/50-DASHBOARD.md). |
+| dashboard.css | 250 | dashboard.css - The rebuilt landing page (docs/plan/50-DASHBOARD.md). |
 | glossary.css | 66 | glossary.css - The Glossary page, modules/glossary/. |
 | ideas.css | 92 | ideas.css - The prototype ideas board and the gallery strip that points at it (docs/plan/70-PROTOTYPE-IDEAS.md). |
 | layout.css | 411 | layout.css - Navigation, page scaffold and grids. |
@@ -220,7 +222,7 @@ Stylesheets, loaded as a fixed stack: tokens, base, layout, components, pages, t
 | skeleton.css | 57 | skeleton.css - The loading placeholder for a region whose content arrives after first paint. |
 | sprint-cards.css | 342 | sprint-cards.css - What each workstream buys, as the cards below the sprint board. |
 | sprints.css | 549 | sprints.css - The Sprint Roadmap BOARD, and only that. |
-| tokens.css | 462 | tokens.css - Design tokens for the LPIO hub. |
+| tokens.css | 463 | tokens.css - Design tokens for the LPIO hub. |
 
 ### modules/
 
@@ -377,7 +379,7 @@ Schema, one file per domain, run in lexical order.
 
 | File | Lines | Purpose |
 |---|---:|---|
-| 00_core.sql | 102 | ---------------------------------------------------------------- 00_core.sql - Users, access grants and shared plumbing. |
+| 00_core.sql | 122 | ---------------------------------------------------------------- 00_core.sql - Users, access grants and shared plumbing. |
 | 10_reference.sql | 148 | ---------------------------------------------------------------- 10_reference.sql - The API reference domain: specs, endpoints, tag catalogue and narrative topics. |
 | 20_portal.sql | 325 | ---------------------------------------------------------------- 20_portal.sql - Portal content domains: the integrations overview, the prototype gallery registry and the nav's outbound tool links. |
 | 30_work.sql | 546 | ---------------------------------------------------------------- 30_work.sql - The working-record domain: shared area taxonomy, roadmap/backlog work items, intake and notes (see docs/WORKFLOW.md). |
@@ -398,6 +400,7 @@ Schema, one file per domain, run in lexical order.
 | 51_review_guards.sql | 104 | ---------------------------------------------------------------- 51_review_guards.sql - The application-review guards, split out of 50_review.sql when that file reached its size-budget exception. |
 | 52_portal_review.sql | 249 | ------------------------------------------------------------------ |
 | 55_screenshots.sql | 69 | ---------------------------------------------------------------- 55_screenshots.sql - The screenshot register: every image LPio holds of a LaunchPad screen, where it came from and what it shows. |
+| 60_pm_desk.sql | 303 | ------------------------------------------------------------------ |
 | 90_dashboard.sql | 176 | ---------------------------------------------------------------- 90_dashboard.sql - Cross-domain functions. |
 
 ### supabase/
@@ -408,7 +411,7 @@ Policies, seed data, Edge Functions, and the generated snapshot the drift gate r
 |---|---:|---|
 | functions/embed/index.ts | 61 |  |
 | knowledge-coverage.json | 129 |  |
-| policies.sql | 645 | ---------------------------------------------------------------- policies.sql - Row Level Security. |
+| policies.sql | 698 | ---------------------------------------------------------------- policies.sql - Row Level Security. |
 | reference-coverage.json | 80 |  |
 | schema-snapshot.json | 1968 |  |
 | seed.sql | 514 | ---------------------------------------------------------------- seed.sql - OPTIONAL sample data. |
@@ -423,13 +426,14 @@ Repo-wide gates. These encode the CLAUDE.md rules as executable checks, so they 
 | knowledge-drift.test.js | 142 | tests/checks/knowledge-drift.test.js - Keeps what the system was told from quietly decaying. |
 | knowledge-links.test.js | 143 | tests/checks/knowledge-links.test.js - The link vocabulary gate. |
 | links.test.js | 160 | tests/checks/links.test.js - Internal references resolve. |
-| one-home.test.js | 157 | tests/checks/one-home.test.js - One concept, one home. |
+| one-home.test.js | 159 | tests/checks/one-home.test.js - One concept, one home. |
 | perf.test.js | 274 | tests/checks/perf.test.js - Performance gates. |
+| pm-desk.test.js | 184 | tests/checks/pm-desk.test.js - The owner's PM desk stays private. |
 | reference-drift.test.js | 191 | tests/checks/reference-drift.test.js - Keeps the API reference from drifting further from the code it documents. |
-| render-coverage.test.js | 419 | tests/checks/render-coverage.test.js - Nothing stored-but-invisible. |
+| render-coverage.test.js | 425 | tests/checks/render-coverage.test.js - Nothing stored-but-invisible. |
 | roadmap-intake.test.js | 102 | tests/checks/roadmap-intake.test.js - Contextualisation gates. |
 | schema-drift.test.js | 197 | tests/checks/schema-drift.test.js - The repo must describe the database. |
-| security.test.js | 230 | tests/checks/security.test.js - Security gates. |
+| security.test.js | 239 | tests/checks/security.test.js - Security gates. |
 | size.test.js | 126 | tests/checks/size.test.js - File size budgets. |
 | sprint-contract.test.js | 157 | tests/checks/sprint-contract.test.js - The Sprint Roadmap's view reads a set of column names. |
 | sprint-stories.test.js | 155 | tests/checks/sprint-stories.test.js - The sprint hand-off, held as claims about the command and the SQL rather than about any data. |
@@ -459,6 +463,7 @@ Behaviour benchmarks, mirroring assets/js/pages/.
 | coverage-reconcile.test.js | 278 | tests/unit/coverage-reconcile.test.js - Benchmarks for the coverage arithmetic in scripts/gen-coverage.js. |
 | dashboard/access.test.js | 51 | tests/unit/dashboard/access.test.js - The dashboard names only what its viewer can open. |
 | dashboard/cards.test.js | 278 | tests/unit/dashboard/cards.test.js - The dashboard's four card sections (docs/plan/50-DASHBOARD.md). |
+| dashboard/pm-desk.test.js | 66 | tests/unit/dashboard/pm-desk.test.js - The PM desk strip renders counts and nothing else, and nothing at all without counts. |
 | dashboard/strip.test.js | 164 | tests/unit/dashboard/strip.test.js - The dashboard's headline strip (docs/plan/50-DASHBOARD.md). |
 | detail.test.js | 199 | tests/unit/detail.test.js - The completeness contract. |
 | eu-acquirer/role.test.js | 207 | tests/unit/eu-acquirer/role.test.js - Benchmarks for the EU Acquirer scoped role (assets/js/pages/eu-acquirer/data.js and eu-acquirer-app.js). |
@@ -520,7 +525,7 @@ Shared fixtures and the budgets the gates read.
 | page-weight-budget.json | 114 | Per-page ceilings on local CSS+JS: the number of requests and their total uncompressed bytes. Seeded from the measured weight on 2026-08-29 with ~15% headroom, so a page cannot quietly double. This is a ratchet, not a target - lowering a ceiling after real work is welcome; raising one means saying why in the commit. The site has no build step, so these are the bytes a visitor actually fetches. |
 | reference-budget.json | 28 | Declared allowances for API reference drift, enforced by tests/checks/reference-drift.test.js against the generated supabase/reference-coverage.json. Each number is a CEILING, not a target: a session that fixes rows lowers the ceiling in the same commit, and the ceiling can never rise without the owner agreeing to it in the commit message. This is the size-budget.json idiom applied to content: the gate cannot be turned on at zero because the work has not been done yet, but it can stop things getting worse from the day it lands. |
 | size-budget.json | 117 | Line budgets per file type, enforced by tests/checks/size.test.js. soft = a warning that a split is due; hard = a failure, split before extending. Line count is only a PROXY for what actually degrades a reader, which is one concept stated in two places saying slightly different things - and that is enforced directly by the one-home gate. Where the two disagree, the one-home gate wins: a longer single file beats the same rule restated in three shorter ones. |
-| surface-baseline.json | 918 | Generated baseline read by tests/checks/surface.test.js. Regenerate DELIBERATELY with `npm run surface` when a surface or an include genuinely changes, and read the diff: the point of this file is that such a change is a reviewable line, not a silent side effect. |
+| surface-baseline.json | 922 | Generated baseline read by tests/checks/surface.test.js. Regenerate DELIBERATELY with `npm run surface` when a surface or an include genuinely changes, and read the diff: the point of this file is that such a change is a reviewable line, not a silent side effect. |
 
 ### scripts/
 
@@ -572,7 +577,7 @@ Architecture, security, design, and the operating protocols.
 |---|---:|---|
 | APP-REVIEW.md | 258 | Application review playbook The operating manual for a review wave. |
 | ARCHITECTURE.md | 373 | Architecture How the portal fits together. |
-| CHANGELOG.md | 279 | Changelog All notable user-facing changes to LPIO, newest first. |
+| CHANGELOG.md | 282 | Changelog All notable user-facing changes to LPIO, newest first. |
 | COPILOT.md | 211 | Copilot capture protocol How a knowledge round with an external document assistant runs: choosing the gaps, writing the request, validating the answer, storing what survives. |
 | DESIGN.md | 140 | Design standards The visual and writing rules for every page in this portal. |
 | DEVOPS.md | 337 | Azure DevOps hand-off How ready work leaves the Sprint Roadmap for Azure DevOps, how the push is verified, and how the two stay associated afterwards. |
@@ -582,6 +587,7 @@ Architecture, security, design, and the operating protocols.
 | KNOWLEDGE-MODEL.md | 230 | The knowledge model Why the roadmap and platform knowledge are shaped the way they are. |
 | NAVIGATION.md | 66 | Navigation *I want to change X - what do I read?** docs/CODEMAP.md answers *where is it*. |
 | PLATFORM.md | 281 | Platform product-knowledge protocol How the durable, structured answer to "what is LP, what does it do, what is in place today" gets built and kept current. |
+| PM-DESK.md | 102 | PM desk The owner's private store of product-manager projects and the actions behind them: emails to send, Teams chats to start, meetings, calls, things to produce, decisions, checks, uploads and deadlines. |
 | PORTAL-REVIEW.md | 208 | Portal review playbook How a portal review wave is opened, walked, answered, verified, triaged and closed. |
 | PROTOTYPE-IDEAS.md | 150 | Prototype ideas and plans How an idea for a prototype is captured, prioritised, planned and promoted. |
 | ROADMAP-INTAKE.md | 458 | Roadmap intake The contextualisation protocol: how a new request is placed against what already exists before anything is written. |
@@ -589,11 +595,11 @@ Architecture, security, design, and the operating protocols.
 | ROADMAP-REVIEW.md | 172 | Roadmap review The review ritual: "let's go through the roadmap", or `/roadmap`. |
 | ROADMAP.md | 309 | Roadmap Future direction for the hub, plus the working guide for the roadmap board. |
 | SCREENSHOTS.md | 91 | Screenshots and mockups How images of LaunchPad screens are captured, made safe, registered and attached to work. |
-| SECURITY.md | 129 | Security model This repository is public. |
+| SECURITY.md | 150 | Security model This repository is public. |
 | SETUP.md | 54 | Setup and day-to-day use The app ships with the public Supabase config built into assets/js/core/supabase.js, so it runs and deploys with no configuration step. |
 | SPRINT-DELIVERY.md | 577 | Sprint delivery |
 | SPRINTS.md | 127 | Sprints and dates How the roadmap connects sprints, calendar dates, quarters and the high-level Now / Next / Later bands. |
-| STATE.md | 40 | Current state Updated: 2026-11-25 (sprint plan re-mapped; MVP marking built) # In progress Developer-readiness run (developer started 16 Nov 2026). |
+| STATE.md | 40 | Current state Updated: 2026-12-04 (PM desk built; migration not yet live) # In progress Developer-readiness run (developer started 16 Nov 2026; unblocked 1 Dec, note 368be786). |
 | VALUE-CAPTURE.md | 216 | Business benefit: the capture manual How to fill the fields that say WHY a roadmap row exists, and how to keep them honest. |
 | WORKFLOW.md | 135 | Work intake and backlog workflow How working sessions between the repo owner and Claude turn supplied material and discussion into durable, queryable records. |
 
@@ -605,6 +611,7 @@ Slash commands and the permission settings a session runs under.
 |---|---:|---|
 | commands/ado-push.md | 22 | Print the Azure DevOps push - the engine and the payload with its hash - for the owner to run in the browser console |
 | commands/app-review.md | 45 | Work an application review wave - extract screenshots into rows, classify, reconcile against the mail trail |
+| commands/pm.md | 25 | The owner's PM desk - brief with no arguments, or take in pasted replies and updates |
 | commands/portal-review.md | 49 | Work a portal review wave - walk the area map, record findings as they are made, fold in answers, triage into roadmap work |
 | commands/prototype-idea.md | 43 | Capture a prototype idea in one line, or run the review pass that prioritises and plans them |
 | commands/roadmap-add.md | 56 | Quick-capture or update roadmap work from a one-line request, applied straight to Supabase |
@@ -632,9 +639,9 @@ Repository root.
 | .githooks/pre-commit | 38 | Pre-commit gate. Fast, zero dependencies. |
 | .gitignore | 24 | Local configuration containing Supabase keys. Never commit. |
 | .gitmessage | 12 | <type>: <imperative summary, max 60 chars> |
-| CLAUDE.md | 299 |  |
+| CLAUDE.md | 305 |  |
 | README.md | 29 | LPIO A login-gated project hub: dashboard, API reference material and prototypes, organised as modules around a central dashboard. |
-| dashboard.html | 121 | Dashboard - LPIO |
+| dashboard.html | 122 | Dashboard - LPIO |
 | index.html | 50 | Sign in - LPIO |
 | package.json | 17 | LPIO - static shell of a login-gated project hub. Content lives in Supabase. |
 | tools/ado/check.js | 393 | tools/ado/check.js - Reads how the project and the sprints around today are set up, and checks them against how we run a sprint (docs/DEVOPS.md, Every sprint, and its board rules). |

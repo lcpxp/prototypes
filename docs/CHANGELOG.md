@@ -12,6 +12,9 @@ is the git history; what is unfinished is docs/STATE.md.
 ## [Unreleased]
 
 ### Added
+- Dashboard: the owner sees counts from their PM desk - active projects,
+  open actions by kind, due today, overdue and waiting - and nothing else;
+  the detail stays in Claude sessions. No one else sees the strip.
 - Sprint Roadmap: a workstream's MVP is marked inside its bar, over the
   sprints that deliver it, and each MVP item reads "(MVP)" on the Work
   items tab.

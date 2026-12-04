@@ -145,6 +145,12 @@ const COVERAGE = {
   "prototypes.status": { generic: "App.statusBadge renders any status" },
   "future_prototypes.status": { file: "assets/js/pages/ideas/render.js" },
   "future_prototypes.effort": { file: "assets/js/pages/ideas/render.js" },
+  // The PM desk is counts only (docs/SECURITY.md, "PM desk"): every
+  // kind is a labelled tile, and the statuses never render - they only
+  // decide which rows each count includes.
+  "pm_actions.kind": { file: "assets/js/pages/dashboard/pm-desk.js" },
+  "pm_actions.status": { derived: "never shown: open and waiting decide which actions pm_desk_counts() counts, and the counts are what render" },
+  "pm_projects.status": { derived: "never shown: active decides the active-projects count pm_desk_counts() returns" },
   "integrations.status": { generic: "App.statusBadge renders any status" },
   "integrations.direction": { generic: "the integrations table prints the raw direction" },
   // Declared as HOLES on 2026-09-15, not as generic rendering: nothing

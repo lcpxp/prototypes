@@ -111,10 +111,8 @@ deny rule blocks (force-push, git add -f, committing config.js).
   with a recommendation. Anything the owner runs comes as short,
   numbered steps.
 - Keep replies short and lead with what the owner must do; decide what
-  can be verified rather than asking. Every action for the owner (an
-  email, a Teams chat, a meeting, a deadline, something to produce) goes
-  into the PM action register in LPio, a `work_documents` row tagged
-  `action-register`, not only into chat.
+  can be verified rather than asking. Every action for the owner goes
+  onto the PM desk, not only into chat: docs/PM-DESK.md.
 - Verify before stating. Nothing is a fact unless it was read in the
   code, the data or a source; say plainly what was not verified.
 - Plain, concise British English, in sentence case.
@@ -219,6 +217,9 @@ half-finished change.
   /sprint-ready, /sprint-close, /sprint-status and /ado-push run the
   rest of the loop.
   Database writes only; the repo does not change.
+- PM desk (the owner's projects and actions, pasted replies, "what is
+  on today"): docs/PM-DESK.md; /pm wraps it. Every detail is private
+  and stays in the database and in chat. Database writes only.
 - New prototype: create the page under modules/prototypes/, follow
   the script include order above, then insert a registry row into the
   prototypes table. Do not hand-edit navigation.

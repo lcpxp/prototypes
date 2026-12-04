@@ -215,3 +215,35 @@
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);
 }
+
+/* --- PM desk (owner only) ------------------------------------------
+   Injected by dashboard/pm-desk.js for the owner alone; there is no
+   markup for it in dashboard.html. Counts only: a figure and a label
+   per tile, nothing else. */
+
+.pm-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile-min)), 1fr));
+  gap: var(--s-3);
+}
+.pm-tiles + .pm-tiles { margin-block-start: var(--s-3); }
+
+.pm-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.pm-tiles--kinds .pm-tile { background: var(--alt-surface); }
+.pm-tiles--kinds .stat { font-size: var(--text-xl); }
+
+.pm-tile-label {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.pm-tile--alert { border-color: var(--danger); }
+.pm-tile--alert .stat { color: var(--danger); }

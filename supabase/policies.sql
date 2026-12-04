@@ -56,6 +56,27 @@ $$;
 revoke execute on function public.is_admin() from public, anon;
 grant execute on function public.is_admin() to authenticated;
 
+-- Owner check: an admin whose account is the one row in portal_owner
+-- (schema/00_core.sql). Narrower than is_admin(), which widens the
+-- moment a second admin is added. Guards what is the owner's alone:
+-- the PM desk, rows tagged 'private', and pm_ links. SECURITY DEFINER
+-- so the lookup reads portal_owner, which no client role can.
+create or replace function public.is_owner()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public.is_admin() and exists (
+    select 1 from public.portal_owner
+    where user_id = (select auth.uid())
+  );
+$$;
+
+revoke execute on function public.is_owner() from public, anon;
+grant execute on function public.is_owner() to authenticated;
+
 -- Module grant check used by content-table policies. Admins always
 -- pass. Two modes, both held in module_access and written only by
 -- admins:
@@ -188,16 +209,22 @@ begin
       ('work_areas',             '(select public.has_module_access(''roadmap'') or public.has_module_access(''backlog'') or public.has_module_access(''platform''))'),
       ('roadmap_categories',     '(select public.has_module_access(''roadmap''))'),
       ('roadmap_milestones',     '(select public.has_module_access(''roadmap''))'),
-      ('work_documents',         '(select public.has_module_access(''backlog''))'),
+      ('work_documents',         '(select public.has_module_access(''backlog'')) and (not (''private'' = any(tags)) or (select public.is_owner()))'),
       ('work_items',             '(select public.has_module_access(''roadmap'') or public.has_module_access(''backlog''))'),
       ('work_item_phases',       '(select public.has_module_access(''roadmap'') or public.has_module_access(''backlog''))'),
       -- The knowledge graph reads behind the same grant as the rows it
       -- links: a link is only meaningful to someone who can see both
       -- ends, and work_items already gates on roadmap OR backlog.
-      ('knowledge_links',        '(select public.has_module_access(''roadmap'') or public.has_module_access(''backlog''))'),
+      -- A link with a PM desk end (pm_project, pm_action) is the
+      -- owner's alone, and so are the pm_ entity types themselves.
+      ('knowledge_links',        '(select public.has_module_access(''roadmap'') or public.has_module_access(''backlog'')) and ((left(from_type, 3) <> ''pm_'' and left(to_type, 3) <> ''pm_'') or (select public.is_owner()))'),
       ('link_kinds',             '(select public.has_module_access(''roadmap'') or public.has_module_access(''backlog''))'),
-      ('link_entity_types',      '(select public.has_module_access(''roadmap'') or public.has_module_access(''backlog''))'),
-      ('work_notes',             '(select public.has_module_access(''backlog''))'),
+      ('link_entity_types',      '(select public.has_module_access(''roadmap'') or public.has_module_access(''backlog'')) and (left(key, 3) <> ''pm_'' or (select public.is_owner()))'),
+      -- A note or document tagged 'private' is the owner's alone: the
+      -- PM desk's verbatim material and the working-practices notes
+      -- about named people. Private is a property of the row, not of
+      -- the feature that wrote it.
+      ('work_notes',             '(select public.has_module_access(''backlog'')) and (not (''private'' = any(tags)) or (select public.is_owner()))'),
       ('product_capabilities', '(select public.has_module_access(''platform'')) and (maturity is distinct from ''planned'' or (select public.has_module_access(''internal'')))'),
       -- The glossary page reads terms behind its own grant; the platform
       -- page still reads them for link titles.
@@ -635,6 +662,32 @@ create policy "screenshots bucket: admins update" on storage.objects for update
 drop policy if exists "screenshots bucket: admins delete" on storage.objects;
 create policy "screenshots bucket: admins delete" on storage.objects for delete
   to authenticated using (bucket_id = 'screenshots' and (select public.is_admin()));
+
+-- ---------------------------------------------------------------
+-- The owner's PM desk (schema/60_pm_desk.sql) and the owner marker
+-- (schema/00_core.sql, portal_owner). NO POLICIES, on purpose.
+--
+-- RLS on, no policy for anon or authenticated, and privileges revoked
+-- too: no browser session reads a row, the owner's included. Sessions
+-- use the service connection. Adding a policy moves the boundary of the
+-- feature; the owner has to ask (tests/checks/pm-desk.test.js). The
+-- browser's one surface is pm_desk_counts(): integers, owner only.
+-- ---------------------------------------------------------------
+
+alter table public.portal_owner enable row level security;
+alter table public.pm_projects  enable row level security;
+alter table public.pm_actions   enable row level security;
+
+revoke all on table public.portal_owner from anon, authenticated;
+revoke all on table public.pm_projects  from anon, authenticated;
+revoke all on table public.pm_actions   from anon, authenticated;
+
+revoke execute on function public.set_pm_resolution() from public, anon, authenticated;
+revoke execute on function public.pm_desk_counts() from public, anon;
+grant execute on function public.pm_desk_counts() to authenticated;
+-- pm_context() is the sessions' read of the desk, over the service
+-- connection only. No client role may execute it.
+revoke execute on function public.pm_context(uuid) from public, anon, authenticated;
 
 -- ---------------------------------------------------------------
 -- After running this file, promote your own account to admin:

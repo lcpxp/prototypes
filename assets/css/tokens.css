@@ -210,6 +210,7 @@
   --content-max: 72rem;
   --sidebar-width: 17rem;
   --card-min: 16rem;      /* minimum card width in card grids */
+  --tile-min: 9rem;       /* minimum width of a count tile (dashboard PM desk) */
   --login-max: 24rem;     /* login card width cap */
   --lede-max: 44rem;      /* measure cap for page ledes */
   --wide-max: 120rem;     /* cap for boards that read across, not down */

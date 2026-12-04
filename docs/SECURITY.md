@@ -78,6 +78,27 @@ update and delete affect no rows (RLS filters them to nothing rather
 than erroring, so check the row count, not just the absence of an
 error, when re-testing this).
 
+## PM desk: unreadable from the browser
+
+The owner's PM desk (pm_projects, pm_actions; docs/PM-DESK.md) holds who
+to write to, what to say and when. It is stricter than application review:
+
+- **No client policy at all**, and client table privileges revoked. No
+  browser session reads a row, the owner's included; Claude sessions use
+  the service connection. Adding a policy moves the boundary of the
+  feature - do not add one without the owner asking.
+- **Owner, not admin.** is_owner() is an admin whose account is the one
+  portal_owner row, so a second admin would not inherit the owner's
+  material. The identity is data, never in this repo.
+- **Counts only in the portal.** pm_desk_counts() returns integers to the
+  owner and null to anyone else; the dashboard strip is injected for the
+  owner and has no markup for anyone else.
+- **Private is a property of the row.** work_documents and work_notes rows
+  tagged 'private', knowledge_links rows with a pm_ end, and the pm_
+  entity types read behind is_owner().
+
+tests/checks/pm-desk.test.js fails on any change that would expose a row.
+
 ## Account and access practice
 
 - Accounts are created by an admin in the Supabase dashboard

@@ -302,6 +302,8 @@
     if (canReach(["platform"])) renderKnowledge(summary);
     renderTools();
     renderModules(summary);
+    // Owner only, injected rather than hidden: see pm-desk.js.
+    App.dashboardPmDesk.load();
     loadActivity();
   }
 

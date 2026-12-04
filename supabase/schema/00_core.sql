@@ -97,5 +97,25 @@ create trigger module_access_updated_at
   before update on public.module_access
   for each row execute function public.set_updated_at();
 
+-- ---------------------------------------------------------------
+-- portal_owner: which account is the owner. One row at most. The role
+-- model has admin and member, and "admin" would widen the moment a
+-- second admin is added, so material that is the owner's alone (the PM
+-- desk, rows tagged 'private') reads behind is_owner() in
+-- policies.sql: an admin AND this row.
+--
+-- The identity is data, never in this repo. The row is written once,
+-- in the live project, by the migration that created the table (from
+-- the single admin at the time); on a rebuild, insert it by hand:
+--   insert into public.portal_owner (user_id) values ('<profile id>');
+-- RLS on, no policy, privileges revoked: no browser session reads it.
+-- ---------------------------------------------------------------
+
+create table if not exists public.portal_owner (
+  singleton boolean primary key default true check (singleton),
+  user_id uuid not null unique references public.profiles (id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
 -- dashboard_counts() lives in 90_dashboard.sql: it selects from
 -- tables across every domain, so it must run after all of them.

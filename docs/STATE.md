@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-01 (developer unblocked; carry forward list held in LPio)
+Updated: 2026-12-04 (PM desk built; migration not yet live)
 
 ## In progress
 Developer-readiness run (developer started 16 Nov 2026; unblocked 1 Dec,
@@ -12,11 +12,11 @@ pre-screening and PFAC stay in it uncommitted. Practices: CLAUDE.md
 (Working with the owner), docs/DEVOPS.md (Every sprint), note 4a427177.
 The 25 Nov re-map is live (69b34957; MVP in 54e280d5). Pre-screening is two
 items in 26-25 (eedf45b0); at the read-back match #326006 by id.
-Owner's carry forward list: document df08cf79; its items are PM projects,
-not work items (d0913921). The owner's actions: register b15ae125 (each
-revision supersedes the last). Contract terms: Later item 1d895119.
+Carry forward list df08cf79: PM projects, not work items (d0913921); the
+owner's actions (register b15ae125) move to the PM desk. Contract: 1d895119.
 
 ## Next steps
+0. PM desk: migration approved and pending (docs/PM-DESK.md), then verify.
 1. Sprint review Thu 3 Dec (no 27 Nov review is recorded): setup check
    first; re-scope 26-25 to what can land by Fri 4 Dec; settle sprint 2 at
    29 of 24 (the non-MVP 5 points - hidden characters, Simple Fees, term

@@ -32,6 +32,11 @@
     (rows || []).forEach(function (row) {
       var kind = App.registry.linkKinds[row.kind];
       if (!kind) return;
+      // A type the registry does not name renders nowhere, rather than
+      // as a raw key: the PM desk's pm_ ends are the owner's alone and
+      // are read in sessions, never on a page (docs/PM-DESK.md).
+      var known = App.registry.linkEntities;
+      if (!known[row.from_type] || !known[row.to_type]) return;
       var push = function (type, id, otherType, otherId, reads) {
         if (!type || !id || !otherType || !otherId) return;
         var key = type + ":" + id;

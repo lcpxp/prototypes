@@ -24,6 +24,8 @@ const PORTAL_REVIEW = "docs/PORTAL-REVIEW.md";
 const PORTAL_CMD = ".claude/commands/portal-review.md";
 const IDEAS = "docs/PROTOTYPE-IDEAS.md";
 const IDEAS_CMD = ".claude/commands/prototype-idea.md";
+const PM_DESK = "docs/PM-DESK.md";
+const PM_CMD = ".claude/commands/pm.md";
 
 // The confidence bands from docs/ROADMAP-INTAKE.md.
 const BANDS = ["0.65", "0.40", "0.22"];
@@ -32,7 +34,7 @@ const BANDS = ["0.65", "0.40", "0.22"];
 // numbers. Each is read by a session that could otherwise act on a
 // remembered threshold.
 const CITERS = [PLAYBOOK, REVIEW, ADD_CMD, REVIEW_CMD,
-  PORTAL_REVIEW, PORTAL_CMD, IDEAS, IDEAS_CMD];
+  PORTAL_REVIEW, PORTAL_CMD, IDEAS, IDEAS_CMD, PM_DESK, PM_CMD];
 
 // ------------------------------------------------------------------
 // One home per concept. This replaces an earlier gate that asserted the

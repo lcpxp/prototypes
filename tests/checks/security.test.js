@@ -81,6 +81,9 @@ test("no credential-shaped strings in any tracked file", () => {
     "Credential-shaped content found (values not printed):\n" + offences.join("\n"));
 });
 
+// Tables that must have RLS and NO policy. Owned by tests/checks/pm-desk.test.js.
+const NO_POLICY_TABLES = ["portal_owner", "pm_projects", "pm_actions"];
+
 test("every table in the schema has RLS enabled and at least one policy", () => {
   const schemaFiles = trackedFiles()
     .filter((f) => f.startsWith("supabase/schema/") && f.endsWith(".sql"));
@@ -100,6 +103,9 @@ test("every table in the schema has RLS enabled and at least one policy", () => 
     const explicit =
       new RegExp(`create policy[\\s\\S]{0,200}?on public\\.${t}`, "i");
     const viaLoop = new RegExp(`\\('${t}',`);
+    // The PM desk's tables have NO policy on purpose: no browser session
+    // may read them at all. tests/checks/pm-desk.test.js owns that rule.
+    if (NO_POLICY_TABLES.includes(t)) continue;
     assert.ok(explicit.test(policies) || viaLoop.test(policies),
       `Table "${t}" has RLS but no policy in policies.sql.`);
   }
@@ -171,7 +177,10 @@ test("every SECURITY DEFINER function is revoked, or is an accepted helper", () 
   // embed functions were revoked in the live database and merely
   // described as revoked here, with no REVOKE behind the paragraph - so a
   // rebuild would have published all three. A comment is not a grant.
-  const CALLABLE = ["has_module_access", "is_admin", "own_role"];
+  // is_owner() is the same kind of helper. pm_desk_counts() checks
+  // is_owner() first, returns null to anyone else, and returns integers
+  // only; tests/checks/pm-desk.test.js holds all three of those.
+  const CALLABLE = ["has_module_access", "is_admin", "own_role", "is_owner", "pm_desk_counts"];
   const sqlFiles = trackedFiles().filter((f) =>
     (f.startsWith("supabase/schema/") || f === "supabase/policies.sql") && f.endsWith(".sql"));
   const all = sqlFiles.map(read).join("\n");
