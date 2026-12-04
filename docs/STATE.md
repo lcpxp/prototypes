@@ -11,8 +11,9 @@ note 368be786). Azure DevOps holds 4 Epics, 5 Features and 16 stories
 MVP first; the slide is written at the LPio close of 26-25. KPI portal: nine
 rows live since 2 Dec, refreshed by name at each close. Practices: CLAUDE.md
 (Working with the owner), docs/DEVOPS.md (Every sprint), note 4a427177.
-PM desk live 4 Dec (docs/PM-DESK.md, /pm), owner only; the action registers
-are frozen (last 9f437c48). This branch awaits the owner's word for main.
+PM desk live 4 Dec (docs/PM-DESK.md, /pm), owner only; registers frozen
+(9f437c48). /qa (docs/QA-ANSWERS.md) run 1 for the Philipp 1:1 (25254086):
+20 of 26 pass; its gaps are desk actions. Rerun /qa philipp after the close.
 
 ## Next steps
 1. Owner on holiday Thu 3 - Mon 7 Dec. London hospitality workshop Tue 8 -
@@ -25,8 +26,7 @@ are frozen (last 9f437c48). This branch awaits the owner's word for main.
    (rotated 1 Dec, note 82d79a95); submissions fail until it does.
 4. 27-01 holds 25 of 17 points; 27-02 has 20 build items, 19 unsized.
    Recalibrate at /sprint-close (618cc096); `roadmap_embed_refresh(1, 3)`.
-5. Sprint 2 needs a MATCH screening report mockup; three PDF-cover answers.
-6. Merge this branch to main when the owner says so.
+5. Sprint 2: MATCH mockup, three PDF-cover answers. Merge when owner says.
 
 ## Blocked on the owner
 - PXP price sheet percentage lines story? DaoPay approval clause; per-MCC
