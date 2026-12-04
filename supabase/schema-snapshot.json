@@ -55,11 +55,14 @@
     "handle_new_user()",
     "has_module_access(key text)",
     "is_admin()",
+    "is_owner()",
     "knowledge_link_duplicate_dropped()",
     "knowledge_link_guard()",
     "own_role()",
     "platform_context(p_area_key text)",
     "platform_context_gaps()",
+    "pm_context(p_project uuid)",
+    "pm_desk_counts()",
     "review_finding_revision_log()",
     "review_revision_log()",
     "review_status_note_guard()",
@@ -68,6 +71,7 @@
     "roadmap_embed_refresh(p_batch integer, p_max integer)",
     "roadmap_find(query text, p_limit integer, p_min_score numeric, p_exclude_id uuid, p_embedding vector)",
     "roadmap_move_workstream(p_workstream_id uuid, p_target_horizon text)",
+    "set_pm_resolution()",
     "set_prototype_idea_resolution()",
     "set_updated_at()",
     "set_work_item_resolution()",
@@ -522,6 +526,10 @@
     {
       "name": "sprint_plan_items_mvp",
       "version": "20261125120339"
+    },
+    {
+      "name": "pm_desk",
+      "version": "20261204132140"
     }
   ],
   "policies": [
@@ -1287,6 +1295,39 @@
       "updated_at",
       "user_id"
     ],
+    "pm_actions": [
+      "created_at",
+      "do_on",
+      "draft",
+      "due_on",
+      "id",
+      "kind",
+      "minutes",
+      "notes",
+      "project_id",
+      "resolution",
+      "resolved_at",
+      "sort_order",
+      "source_document_id",
+      "status",
+      "title",
+      "updated_at",
+      "who"
+    ],
+    "pm_projects": [
+      "created_at",
+      "id",
+      "next_step",
+      "people",
+      "resolution",
+      "resolved_at",
+      "sort_order",
+      "source_document_id",
+      "status",
+      "summary",
+      "title",
+      "updated_at"
+    ],
     "portal_links": [
       "base_url",
       "created_at",
@@ -1298,6 +1339,11 @@
       "query",
       "sort_order",
       "updated_at"
+    ],
+    "portal_owner": [
+      "created_at",
+      "singleton",
+      "user_id"
     ],
     "product_capabilities": [
       "area_id",

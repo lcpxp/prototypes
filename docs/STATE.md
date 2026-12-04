@@ -16,7 +16,7 @@ Carry forward list df08cf79: PM projects, not work items (d0913921); the
 owner's actions (register b15ae125) move to the PM desk. Contract: 1d895119.
 
 ## Next steps
-0. PM desk: migration approved and pending (docs/PM-DESK.md), then verify.
+0. PM desk live 4 Dec (docs/PM-DESK.md); branch awaits the owner for main.
 1. Sprint review Thu 3 Dec (no 27 Nov review is recorded): setup check
    first; re-scope 26-25 to what can land by Fri 4 Dec; settle sprint 2 at
    29 of 24 (the non-MVP 5 points - hidden characters, Simple Fees, term
