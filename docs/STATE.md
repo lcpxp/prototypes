@@ -1,32 +1,32 @@
 # Current state
 
-Updated: 2026-12-04 (PM desk built; migration not yet live)
+Updated: 2026-12-04 (PM desk live; owner away 3-7 Dec; workshop 8-9 Dec)
 
 ## In progress
 Developer-readiness run (developer started 16 Nov 2026; unblocked 1 Dec,
 note 368be786). Azure DevOps holds 4 Epics, 5 Features and 16 stories
-(#325985 to #326009); sprints 26-24 to 27-01 exist; sprint 2 onwards is
-DRAFTED. Decisions are `work_notes` tagged `developer-readiness`, each with
-its undo. 26-25 committed 24 Nov at 11 stories, 19 points (36d2de2d);
-pre-screening and PFAC stay in it uncommitted. Practices: CLAUDE.md
+(#325985 to #326009). 26-25 committed 24 Nov at 11 stories, 19 points
+(36d2de2d); on 2 Dec pre-screening and the PFAC controls moved to the top of
+26-26. The approved re-map slides the plan from 26-26 on by about a sprint,
+MVP first; the slide is written at the LPio close of 26-25. KPI portal: nine
+rows live since 2 Dec, refreshed by name at each close. Practices: CLAUDE.md
 (Working with the owner), docs/DEVOPS.md (Every sprint), note 4a427177.
-The 25 Nov re-map is live (69b34957; MVP in 54e280d5). Pre-screening is two
-items in 26-25 (eedf45b0); at the read-back match #326006 by id.
-Carry forward list df08cf79: PM projects, not work items (d0913921); the
-owner's actions (register b15ae125) move to the PM desk. Contract: 1d895119.
+PM desk live 4 Dec (docs/PM-DESK.md, /pm), owner only; the action registers
+are frozen (last 9f437c48). This branch awaits the owner's word for main.
 
 ## Next steps
-0. PM desk live 4 Dec (docs/PM-DESK.md); branch awaits the owner for main.
-1. Sprint review Thu 3 Dec (no 27 Nov review is recorded): setup check
-   first; re-scope 26-25 to what can land by Fri 4 Dec; settle sprint 2 at
-   29 of 24 (the non-MVP 5 points - hidden characters, Simple Fees, term
-   length - move first), size and push it before 4 Dec (docs/DEVOPS.md,
-   Every sprint, step 7; #325999 last). Before 7 Dec add 27-02 and 27-03.
-2. 27-01 holds 25 of 17 points; 27-02 has 20 build items, 19 unsized.
-3. Owner answers the three highlighted decisions on the PDF cover. Sprint
-   2 needs one screening report mockup (MATCH).
-4. Effort: owner reviews sizes with the developer; recalibrate at
-   /sprint-close (618cc096). Embeddings: `roadmap_embed_refresh(1, 3)`.
+1. Owner on holiday Thu 3 - Mon 7 Dec. London hospitality workshop Tue 8 -
+   Wed 9 Dec: pack 855d9445; questions and logging go through /pm. The
+   developer moves unfinished 26-25 items into 26-26 meanwhile.
+2. Thu 10 Dec with the owner: the LPio close of 26-25 (read-back,
+   recalibration), then the approved slide with its undo, then the KPI row
+   refresh. Add sprints 27-02 and 27-03 in Azure DevOps.
+3. Before the workshop: confirm production holds DaoPay's new client secret
+   (rotated 1 Dec, note 82d79a95); submissions fail until it does.
+4. 27-01 holds 25 of 17 points; 27-02 has 20 build items, 19 unsized.
+   Recalibrate at /sprint-close (618cc096); `roadmap_embed_refresh(1, 3)`.
+5. Sprint 2 needs a MATCH screening report mockup; three PDF-cover answers.
+6. Merge this branch to main when the owner says so.
 
 ## Blocked on the owner
 - PXP price sheet percentage lines story? DaoPay approval clause; per-MCC
@@ -35,5 +35,5 @@ owner's actions (register b15ae125) move to the PM desk. Contract: 1d895119.
 
 ## Open decisions
 - Keep the `LPio` tag and link-back on pushed items (the re-run key)?
-- Company roadmap (KPI portal): on hold; brief 49ecdef5, scratch/kpi/.
 - Contract item 1d895119: may PXP issue without its standard terms? (Legal)
+- Access PaySuite: the buy-rate floor per product is untested (2cbdb124).
