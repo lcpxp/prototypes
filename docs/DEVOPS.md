@@ -292,8 +292,8 @@ of whoever runs it, and each dashboard burndown widget: Effort, backlog
 items and the current sprint, never one pinned to an old sprint.
 Read-only and data-free: it never keeps a person, only
 whether an item is the developer's. It runs at planning, at the
-mid-sprint review and at the close, and whenever the board looks wrong,
-in place of a browser recording, which carries the sign-in session.
+mid-sprint review and at the close, and whenever the board looks wrong;
+a HAR covers what it cannot read (CLAUDE.md, Working with the owner).
 `tests/unit/ado-check.test.js` holds it to that. A change made in Azure
 DevOps during the sprint - a commitment, a move, an assignment - is a
 paste of the engine's shape: it reads first, shows a row per item, asks

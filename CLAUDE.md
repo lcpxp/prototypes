@@ -122,8 +122,14 @@ deny rule blocks (force-push, git add -f, committing config.js).
   will not open, give it inline.
 - Azure DevOps changes only through a script the owner runs after
   seeing its plan, then the setup check (docs/DEVOPS.md, Every sprint).
-- Never ask for a browser recording (HAR): it carries the sign-in
-  session. If one arrives, read no headers or cookies, and delete it.
+- Evidence comes from HARs, scripts and their results, never from the
+  owner reviewing screens by hand. Ask for a HAR whenever a live call's
+  shape or a screen's data needs checking, with the capture steps. A HAR
+  carries the sign-in token: read only each API call's method, path and
+  bodies; never output, store or commit headers, cookies or tokens; keep
+  what is extracted in the scratchpad, and ask the owner to delete the
+  file (sessions cannot delete uploads). Every script the owner runs
+  reads first, prints its plan, and reports its own result.
 - What concerns named people - how each is written to, whose account
   work is assigned to - lives in LPio as `work_notes` tagged
   `working-practices`, never in the repo. Read them before drafting for
