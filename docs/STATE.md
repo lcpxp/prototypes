@@ -24,7 +24,7 @@ refreshed. v1.4 lives only in another session; the refresh adds PUT by id.
    confirm, PUT the nine rows by id, receipt (PM action ab792e28).
 3. /sprint-stories 27-02 with the owner before 23 Dec: seven items have no
    stories, and EIT go-live is unsized.
-4. The Saga contract item has no description; three of London's five
+4. Contract-fixes item e240efd4 has no description; three of London's five
    defects are not on it (rental text, unit/quantity/total, MCC text).
 
 ## Blocked on the owner
