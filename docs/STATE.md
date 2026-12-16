@@ -24,8 +24,8 @@ refreshed. v1.4 lives only in another session; the refresh adds PUT by id.
    confirm, PUT the nine rows by id, receipt (PM action ab792e28).
 3. /sprint-stories 27-02 with the owner before 23 Dec: seven items have no
    stories, and EIT go-live is unsized.
-4. Contract-fixes item e240efd4 has no description; three of London's five
-   defects are not on it (rental text, unit/quantity/total, MCC text).
+4. London alignment written 16 Dec (note a82a77b9, undo inside): take in the
+   17 Dec session's changes; nine proposed links await the owner's confirmation.
 
 ## Blocked on the owner
 - v1.4 (attach kpi-run-sheet.html or approve the export); Christmas
