@@ -272,7 +272,12 @@ The sprint, as the owner runs it:
 8. **Close, the last Friday.** The setup check, then a recap of what
    was delivered and one thing to change in how the sprint ran;
    unfinished work moves to the next sprint with its effort re-set to
-   what is left, and where an estimate was off is noted for the next
+   what is left. A close missed until the next sprint is under way
+   moves nothing then: its stories wait and move with that sprint's
+   own, at that sprint's close. Moving them into a running sprint
+   commits work its remaining days cannot hold and breaks its burndown;
+   moving them past it skips its close. Where an estimate was off, it
+   is noted for the next
    planning.
 
 At the close:
