@@ -1,35 +1,35 @@
 # Current state
 
-Updated: 2026-12-16 (ADO back to this morning; the stories move at Friday's close)
+Updated: 2026-12-18 (26-26 close: plan moves back one sprint, approved by the owner)
 
 ## In progress
-London approved and applied 15 Dec (decision note be669823); the sprint plan
-was re-mapped the same day (note e557a25f), 27-01 capacity 12. Nothing was
-built in 26-25 or 26-26: the test environment is still being built.
-Azure DevOps, 16 Dec: three runs, the last (ado-restore, 12:28 UTC) put
-everything back as it was that morning. 26-25 holds its 11 Committed stories,
-26-26 its own 4 (none committed), 27-01 one; 27-04 and 27-05 now exist.
-LPio matches. The 26-25 close records are written (summary, no
-recalibration, snapshot); its stories move once, at the 26-26 close.
-Contract model (16 Dec) written into the Contract builder workstream and the
-inbound API's bucket rescope; undo in the note tagged contract-model.
-KPI portal: nine rows live since 2 Dec; row 1 reads Late from 19 Dec unless
-refreshed. v1.4 lives only in another session; the refresh adds PUT by id.
+26-26 close, approved 18 Dec (PM action 671a95c6). Nothing was delivered in
+26-25 or 26-26: the test environment is still being built. The whole plan
+moves back one sprint. Azure DevOps first: scratch/ado-close.js reads 26-25,
+26-26 and 27-01, moves 8 stories to 27-02 and 6 to 27-03 (Committed back to
+New), the 2 pre-screening stories to the backlog, runs the setup check and
+reads back 26-25 to 27-03. 27-01 (Christmas, 12 points) keeps no build
+stories by the owner's choice; the 27-02 stories are its pull-forward list.
+This skips 27-01, a deliberate exception to DEVOPS.md step 8.
+KPI portal: scratch/kpi-refresh-v16.js (LPio f9363d37) moves every date one
+sprint later; rows 1-3 stay In Progress. Run it today: row 1 reads Late
+from 19 Dec otherwise. It does not depend on the Azure DevOps run.
 
 ## Next steps
-1. Fri 18 Dec, 26-26 close: show the owner the move plan first (26-25's 11
-   and 26-26's unfinished stories to 27-01 and 27-02 as placed 15 Dec; the
-   two pre-screening stories to the backlog), one script, then /sprint-close.
-2. KPI v1.5 straight after that close: read first, plan per row, one
-   confirm, PUT the nine rows by id, receipt (PM action ab792e28).
-3. /sprint-stories 27-02 with the owner before 23 Dec: seven items have no
-   stories, and EIT go-live is unsized.
-4. London alignment written 16 Dec (note a82a77b9, undo inside): take in the
-   17 Dec session's changes; nine proposed links await the owner's confirmation.
+1. When ado-close-<date>.json is uploaded: check every move landed, then
+   apply the LPio shift (every live allocation +1 slot, retired with a
+   resolution; 1fcf5861 confirmed in 27-04), the end-of-sprint summary
+   (kind sprint: delivered none, eight planning items slipped one sprint,
+   no progress claimed), a decision note with the undo and the step 8
+   exception, no recalibration (zero reflects the environment, as at the
+   26-25 close), and select sprint_plan_snapshot('26-26 close').
+2. Then v_sprint_plan_load and v_sprint_plan_checks (estimate fixes: 27-05 on).
+3. 27-03 stories by the 27-02 mid-sprint review, Fri 8 Jan (2fde8084).
+4. London alignment (note a82a77b9): nine proposed links await the owner.
 
 ## Blocked on the owner
-- v1.4 (attach kpi-run-sheet.html or approve the export); Christmas
-  availability (27-01 at 12 points).
+- Run ado-close.js and upload its file; run kpi-refresh-v16.js and upload
+  its backup and receipt.
 - Production secret and restart for the payment integration (82d79a95).
 
 ## Open decisions
