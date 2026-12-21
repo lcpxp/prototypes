@@ -6,13 +6,14 @@ Updated: 2026-12-21 (26-26 close: the plan restarts in 27-01, owner)
 26-26 close (PM action 671a95c6, decision note aa669245). Nothing was
 delivered in 26-25 or 26-26: the test environment was still being built.
 The plan restarts in the current sprint, 27-01 (21 Dec to 1 Jan), replacing
-the 18 Dec plan to skip it. LPio is done: build allocations stay (27-01
-11/12, 27-02 23/24, 27-03 22/24); the eight 26-26 planning items slipped
-into 27-01. Cardaq scoping and the line-item inventory are in 27-02; Cardaq
-build and the catalogue are provisional in 27-04, the JSON push in 27-05.
-Azure DevOps: scratch/ado-close.js moves 7 stories to 27-01 and 6 to 27-02
-(Committed back to New only for 27-02), 2 pre-screening stories to the
-backlog, runs the setup check, reads back 26-25 to 27-03. Simulated.
+the 18 Dec plan to skip it, loaded and spilling over (decision aa669245):
+the whole old sprint 1 is in 27-01 (21/12: 10 committed, 11 stretch),
+27-02 13/24 leaves room for the spill, 27-03 22/24; the eight 26-26
+planning items slipped into 27-01. Cardaq scoping and the line-item
+inventory are in 27-02; Cardaq build and the catalogue provisional in 27-04.
+Azure DevOps: scratch/ado-close.js reads the 16 stories by id, puts 12 in
+27-01 (7 Committed, 5 New stretch), the PFAC pair in 27-02, pre-screening
+to the backlog; setup check, read-back. Simulated, safe to run twice.
 KPI portal: scratch/kpi-refresh-v17.js, Quick Wins, EIT and PFAC 21 Dec to
 15 Jan, In Progress. Mock tests 11 of 11.
 
