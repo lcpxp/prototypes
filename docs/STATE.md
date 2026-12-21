@@ -1,39 +1,36 @@
 # Current state
 
-Updated: 2026-12-18 (26-26 close: plan moves back one sprint, approved by the owner)
+Updated: 2026-12-21 (26-26 close: the plan restarts in 27-01, owner)
 
 ## In progress
-26-26 close, approved 18 Dec (PM action 671a95c6). Nothing was delivered in
-26-25 or 26-26: the test environment is still being built. The whole plan
-moves back one sprint. Azure DevOps first: scratch/ado-close.js reads 26-25,
-26-26 and 27-01, moves 8 stories to 27-02 and 6 to 27-03 (Committed back to
-New), the 2 pre-screening stories to the backlog, runs the setup check and
-reads back 26-25 to 27-03. 27-01 (Christmas, 12 points) keeps no build
-stories by the owner's choice; the 27-02 stories are its pull-forward list.
-This skips 27-01, a deliberate exception to DEVOPS.md step 8.
-KPI portal: scratch/kpi-refresh-v16.js (LPio f9363d37) moves every date one
-sprint later; rows 1-3 stay In Progress. Run it today: row 1 reads Late
-from 19 Dec otherwise. It does not depend on the Azure DevOps run.
+26-26 close (PM action 671a95c6, decision note aa669245). Nothing was
+delivered in 26-25 or 26-26: the test environment was still being built.
+The plan restarts in the current sprint, 27-01 (21 Dec to 1 Jan), replacing
+the 18 Dec plan to skip it. LPio is done: build allocations stay (27-01
+11/12, 27-02 23/24, 27-03 22/24); the eight 26-26 planning items slipped
+into 27-01. Cardaq scoping and the line-item inventory are in 27-02; Cardaq
+build and the catalogue are provisional in 27-04, the JSON push in 27-05.
+Azure DevOps: scratch/ado-close.js moves 7 stories to 27-01 and 6 to 27-02
+(Committed back to New only for 27-02), 2 pre-screening stories to the
+backlog, runs the setup check, reads back 26-25 to 27-03. Simulated.
+KPI portal: scratch/kpi-refresh-v17.js, Quick Wins, EIT and PFAC 21 Dec to
+15 Jan, In Progress. Mock tests 11 of 11.
 
 ## Next steps
-1. When ado-close-<date>.json is uploaded: check every move landed, then
-   apply the LPio shift (every live allocation +1 slot, retired with a
-   resolution; 1fcf5861 confirmed in 27-04), the end-of-sprint summary
-   (kind sprint: delivered none, eight planning items slipped one sprint,
-   no progress claimed), a decision note with the undo and the step 8
-   exception, no recalibration (zero reflects the environment, as at the
-   26-25 close), and select sprint_plan_snapshot('26-26 close').
-2. Then v_sprint_plan_load and v_sprint_plan_checks (estimate fixes: 27-05 on).
-3. 27-03 stories by the 27-02 mid-sprint review, Fri 8 Jan (2fde8084).
-4. London alignment (note a82a77b9): nine proposed links await the owner.
+1. When ado-close-<date>.json is uploaded: check every move landed, write
+   the end-of-sprint summary (kind sprint: delivered none, planning items
+   slipped, no progress claimed), select sprint_plan_snapshot('26-26 close').
+2. KPI next version: add Cardaq and Contract layer rows (v1.7 cannot create).
+3. 27-02 stories for seven items before 4 Jan (2fde8084), then /ado-push.
+4. Size 27-04: 17 unsized items, Cardaq and the catalogue among them.
+5. London alignment (note a82a77b9): proposed links await the owner.
 
 ## Blocked on the owner
-- Run ado-close.js and upload its file; run kpi-refresh-v16.js and upload
-  its backup and receipt.
+- Run ado-close.js and kpi-refresh-v17.js; upload their files.
 - Production secret and restart for the payment integration (82d79a95).
 
 ## Open decisions
-- Contract builder: improve or rebuild contracting (call after the page).
+- Fee-order fix e240efd4: fold into the catalogue (recommended) or build.
 - Public sector tiers (65/30/10%): which scheme programme, if any?
 - Contract item 1d895119: may we issue without our standard terms? (Legal)
 - A partner's buy-rate floor per product is untested (2cbdb124).
