@@ -1,22 +1,23 @@
 # Current state
 
-Updated: 2026-12-21 (contracting overhaul spec under way; KPI on hold)
+Updated: 2026-12-21 (contracting spec agreed; KPI on hold)
 
 ## In progress
-Contracting overhaul spec: the owner's own roadmap item (vision and
+Contracting overhaul: the owner's own roadmap item (vision and
 R1-R14 in document f8d636fc; workstream b1c92fb1 marked owner-driven;
-action 66cb51fd, replacing ba35ee41). Draft 1 is written
-(scratch/contracts/spec.md, copy to LPio as kind prd) from the code
-deep-dive (ea395e48), research (scratch/contracts/research.md) and an
-LPio digest. The owner reviews it and answers its four decisions.
+spec dd416c44, research aa5a99a9). The owner accepted its four
+decisions (note c6fc2ac1): Legal-only wording, per-version freeze and
+lock on send, DOCX master with a bought editor chosen by spike 925591c4,
+Standard POS pilot. Safety fixes item 1f10d240 added; b1c92fb1 and
+ac70002 carry the delivery phases.
 27-01 is running: 12 stories, 21 points (7 Committed, 10 points; 5 New
 stretch, 11 points); Azure DevOps matches LPio story for story.
 KPI portal is on hold until the new year (ab792e28, 4 Jan) so it stays
 aligned with the Head of Product's roadmap; v1.7 is built, not run.
 
 ## Next steps
-1. Spec decisions back: update b1c92fb1 and its items from the spec
-   (spike item, phase 0 safety fixes, Legal role, rules, overlays).
+1. First week of January (5c8fdeec): Dimitar on contract technology
+   and Cardaq; then size the spike and the safety fixes.
 2. Dimitar's answer on the dev environment and his days (550c591c): if
    the environment is not ready, re-set the 27-01 promise.
 3. 27-02 stories for seven items before 4 Jan (2fde8084), then /ado-push.
